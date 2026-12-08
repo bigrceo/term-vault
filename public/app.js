@@ -14,15 +14,15 @@ for(const k of[0,1]){const s=(terms[k].apr/100).toFixed(terms[k].apr%100?2:0)+'%
 $('q-dep').textContent=fmt(a)+' USDC';$('q-int').textContent='+'+fmt(i,4)+' USDC';$('q-tot').textContent=fmt(a+i,4)+' USDC';
 $('q-date').textContent=new Date(Date.now()+t.duration*1e3).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 $('q-bar').style.width=a>0n?Math.min(100,Number(i*10000n/a)/Math.max(1,Number(quote(terms[1],1000000n))/100)*1)+'%':'0%';
-const r=$('q-room');if(t.room!==null){if(t.room===0n){r.textContent='The reserve is empty. It fills from trading fees, and deposits open as soon as it is funded.';r.className='msg'}else if(a>t.room){r.textContent='Room left for this term: '+fmt(t.room,0)+' USDC. Lower the amount.';r.className='msg err'}else{r.textContent='Room left for this term: '+fmt(t.room,0)+' USDC';r.className='msg'}}
-const g=$('go');if(!B.vault){g.textContent='Vault opens at launch';g.disabled=true}else if(!acct){g.textContent='Connect wallet';g.disabled=false}else{g.textContent='Deposit '+fmt(a,0)+' USDC for '+(t.duration/86400)+' days';g.disabled=a===0n||(t.room!==null&&a>t.room)}if(B.vault&&t.room===0n){g.textContent='Opens with the first fees';g.disabled=true}}
+const r=$('q-room');if(t.room!==null){if(t.room===0n){r.textContent='';r.className='msg'}else if(a>t.room){r.textContent='Room left for this term: '+fmt(t.room,0)+' USDC. Lower the amount.';r.className='msg err'}else{r.textContent='Room left for this term: '+fmt(t.room,0)+' USDC';r.className='msg'}}
+const g=$('go');if(!B.vault){g.textContent='Vault opens at launch';g.disabled=true}else if(!acct){g.textContent='Connect wallet';g.disabled=false}else{g.textContent='Deposit '+fmt(a,0)+' USDC for '+(t.duration/86400)+' days';g.disabled=a===0n||(t.room!==null&&t.room>0n&&a>t.room)}}
 async function load(){if(!B.vault){for(const id of['f-open','f-paid','p-bal','p-prin','p-int','p-res','p-cov'])$(id).textContent='–';for(const k of[0,1])$('f-apr'+k).textContent=(terms[k].apr/100)+'% APR';$('p-terms').innerHTML=terms.map(t=>`<tr><td>${t.duration/86400} days</td><td>${t.apr/100}%</td><td>–</td><td class="r">–</td></tr>`).join('');$('p-src').textContent='The vault is not deployed yet. Numbers appear here the moment it is.';draw();return}
 try{const v=B.vault,[t0,t1,res,lp,li,paid,bal,c0,c1]=await Promise.all([call(v,'0xc0aa0e8a'+U(0)),call(v,'0xc0aa0e8a'+U(1)),call(v,'0xcd3293de'),call(v,'0xbfe50788'),call(v,'0xec57af8e'),call(v,'0x96e4547c'),call(B.usdc,'0x70a08231'+pad(v)),call(v,'0xf086422c'+U(0)),call(v,'0xf086422c'+U(1))]);
 [t0,t1].forEach((h,k)=>{const w=words(h);terms[k]={duration:Number(w[0]),apr:Number(w[1]),cap:w[2],open:w[3],room:BigInt(k?c1:c0)}});
 const R=BigInt(res),P=BigInt(lp),I=BigInt(li),Bal=BigInt(bal),owed=P+I+R;live=true;
 $('f-open').textContent='$'+short(P);$('f-paid').textContent='$'+fmt(BigInt(paid));
 $('p-bal').textContent=fmt(Bal)+' USDC';$('p-prin').textContent=fmt(P)+' USDC';$('p-int').textContent=fmt(I)+' USDC';$('p-res').textContent=fmt(R)+' USDC';
-$('p-cov').textContent=owed===0n?'Nothing owed yet':(Number(Bal*10000n/owed)/100).toFixed(2)+'%';
+$('p-cov').textContent=owed===0n?'100%':(Number(Bal*10000n/owed)/100).toFixed(2)+'%';
 $('p-terms').innerHTML=terms.map(t=>`<tr><td>${t.duration/86400} days</td><td>${t.apr/100}%</td><td>${fmt(t.open,0)} USDC</td><td class="r">${fmt(t.room,0)} USDC</td></tr>`).join('');
 $('p-src').textContent='Source: '+v+' on Elysium, block read just now.';{const E=document.getElementById('r-empty'),L=document.getElementById('r-ledger');if(E&&L){const empty=Bal===0n&&P===0n;E.hidden=!empty;L.hidden=empty;const sb=document.getElementById('r-sub');if(sb)sb.textContent='Read from '+v.slice(0,6)+'…'+v.slice(-4)+' on Elysium every time this page loads.'}}draw();window.__calc&&window.__calc();if(acct)mine()}catch(e){$('p-src').textContent='Could not reach the Elysium RPC. Retrying.';setTimeout(load,4000)}}
 async function mine(){const v=B.vault,w=words(await call(v,'0x7df3a07f'+pad(acct)));const ids=w.slice(2);const sec=$('mine');if(!ids.length){sec.hidden=true;return}
@@ -36,7 +36,7 @@ async function connect(){if(!window.ethereum){say('No wallet found. Open this pa
 const a=await window.ethereum.request({method:'eth_requestAccounts'});acct=a[0];const hex='0x'+B.chainId.toString(16);
 try{await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:hex}]})}catch(e){await window.ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:hex,chainName:'Elysium',nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:[B.rpc]}]})}
 const b=BigInt(await call(B.usdc,'0x70a08231'+pad(acct)));$('bal').textContent='Balance '+fmt(b)+' USDC';draw();mine()}
-async function deposit(){const a=amount(),v=B.vault;try{const g=$('go');g.disabled=true;
+async function deposit(){const a=amount(),v=B.vault;if(terms[sel].room===0n){say('Deposits open the moment the first creator fees land in the reserve. Follow @termhl to be first in.','');return}try{const g=$('go');g.disabled=true;
 const al=BigInt(await call(B.usdc,'0xdd62ed3e'+pad(acct)+pad(v)));
 if(al<a){say('Step 1 of 2: approve USDC in your wallet.');const h=await send({to:B.usdc,data:'0x095ea7b3'+pad(v)+U(a)});if(!await wait(h))throw new Error('Approval failed')}
 say('Confirm the deposit in your wallet.');const h=await send({to:v,data:'0xf4d4c9d7'+U(sel)+U(a)});say('Waiting for the block…');
