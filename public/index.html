@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRAND · Fixed-rate USDC deposits on Elysium</title>
+<meta name="description" content="Deposit USDC for 7 or 30 days at a fixed rate. The full interest is locked next to your deposit in the same transaction. Withdraw principal and interest at maturity.">
+<meta property="og:title" content="Fixed-rate USDC deposits on Elysium"><meta property="og:description" content="Know what you earn before you sign. Interest is locked on chain the second you deposit."><meta property="og:image" content="/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0A0907">
+<link rel="icon" href="/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"><script src="/brand.js"></script></head><body>
+<div id="pre" aria-hidden="true"><div class="pre-ring"><span data-logo></span></div><div class="pre-bar"><i></i></div><b id="pre-n">0%</b></div>
+<div class="glow" aria-hidden="true"></div>
+<header class="top"><div class="top-in"><a class="brand" href="/" aria-label="Home"></a>
+<nav aria-label="Main"><a href="#deposit" aria-current="page">Deposit</a><a href="#how">How it works</a><a href="#proof">Reserve</a><a href="#faq">Questions</a></nav><span data-social></span><a class="btn sm" href="#deposit">Deposit</a></div></header>
+<main class="wrap">
+<div class="hero reveal">
+  <span class="label kick">Fixed rate · USDC · Elysium</span>
+  <h1>Know what you earn <em>before</em> you sign.</h1>
+  <p class="sub">Deposit USDC for 7 or 30 days at a fixed rate. Your full interest is locked next to your deposit in the same transaction.</p>
+  <div class="ctas"><a class="btn" href="#deposit">Open a deposit</a><a class="btn ghost" href="#how">How it works</a></div>
+</div>
+<div class="stage reveal in" id="deposit">
+  <div class="panel">
+    <div class="ph"><span class="label">01 / New deposit</span><span class="label" id="net">Elysium 99901</span></div>
+    <div class="pb">
+      <div class="terms num" role="group" aria-label="Term">
+        <button type="button" data-term="0" aria-pressed="false"><span>7 days</span><b id="t-apr0">–</b></button>
+        <button type="button" data-term="1" aria-pressed="true"><span>30 days</span><b id="t-apr1">–</b></button>
+      </div>
+      <label class="field"><input id="amt" class="num" inputmode="decimal" placeholder="0" value="1000" aria-label="Amount in USDC"><small id="bal">USDC</small></label>
+      <ul class="rows num">
+        <li><span>You deposit</span><b id="q-dep">–</b></li>
+        <li><span>Interest locked now</span><b id="q-int">–</b></li>
+        <li><span>Unlocks</span><b id="q-date">–</b></li>
+        <li class="tot"><span>You withdraw</span><b id="q-tot">–</b></li>
+      </ul>
+      <div class="bar" aria-hidden="true"><i id="q-bar"></i></div>
+      <p class="msg" id="q-room"></p>
+      <button class="btn" id="go" style="width:100%;margin-top:6px">Connect wallet</button>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </div>
+
+  <div class="side">
+    <video class="film" src="/open.mp4" poster="/poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <div class="facts num">
+      <div><span>7 days</span><b id="f-apr0"><i class="skel"></i></b></div>
+      <div><span>30 days</span><b id="f-apr1"><i class="skel"></i></b></div>
+      <div><span>Deposits open</span><b id="f-open"><i class="skel"></i></b></div>
+      <div><span>Interest paid</span><b id="f-paid"><i class="skel"></i></b></div>
+    </div>
+  </div>
+</div>
+</main>
+<section id="mine" hidden><div class="wrap"><span class="label">02 / Your deposits</span><h2>Your deposits</h2>
+<table class="num" style="margin-top:24px"><thead><tr><th>Term</th><th>Deposit</th><th>Interest</th><th>Unlocks</th><th class="r"></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="how"><div class="wrap"><span class="label">03 / How it works</span><h2>One contract. Three moves.</h2>
+<p class="lead">No strategy, no lending out, no oracle. Your USDC stays in the vault until you take it back.</p>
+<div class="steps reveal">
+<div><i>01</i><h3>Pick a term</h3><p>7 or 30 days. The rate you see is the rate you get. It cannot change after you deposit.</p></div>
+<div><i>02</i><h3>Interest locks on deposit</h3><p>The vault moves your full interest out of its reserve and locks it beside your deposit, in the same transaction. If the reserve is short, the deposit is refused.</p></div>
+<div><i>03</i><h3>Withdraw both</h3><p>At maturity you take principal and interest in one call. Need out early? You get your full principal back and the interest returns to the reserve.</p></div>
+</div></div></section>
+<section id="proof"><div class="wrap"><span class="label">04 / Reserve</span><h2>Every dollar owed is already in the vault.</h2>
+<p class="lead">These numbers are read from the contract on each page load. The vault balance must always cover deposits, locked interest and the free reserve.</p>
+<div class="ledger reveal">
+<dl class="kv num">
+<div><dt>USDC held by the vault</dt><dd id="p-bal"><i class="skel"></i></dd></div>
+<div><dt>Deposits owed back</dt><dd id="p-prin"><i class="skel"></i></dd></div>
+<div><dt>Interest locked for depositors</dt><dd id="p-int"><i class="skel"></i></dd></div>
+<div><dt>Free reserve for new deposits</dt><dd id="p-res"><i class="skel"></i></dd></div>
+<div><dt>Coverage</dt><dd id="p-cov"><i class="skel"></i></dd></div>
+</dl>
+<div><p class="lead" style="margin-bottom:18px">Where the interest comes from: the reserve is funded with USDC from $<span data-brand="ticker">TERM</span> trading fees. Anyone can add to it. The owner can take back only the part no deposit has locked.</p>
+<table class="num"><thead><tr><th>Term</th><th>Rate</th><th>Open</th><th class="r">Room left</th></tr></thead><tbody id="p-terms"><tr><td colspan="4"><i class="skel" style="width:60%"></i></td></tr></tbody></table>
+<p class="msg" id="p-src"></p></div>
+</div></div></section>
+<section id="faq"><div class="wrap"><span class="label">05 / Questions</span><h2>Straight answers</h2>
+<div class="faq">
+<details><summary>Can the rate change after I deposit?</summary><p>No. Your interest is computed and locked when you deposit. Rate changes only apply to deposits made after them.</p></details>
+<details><summary>What if the reserve runs out?</summary><p>New deposits are refused until it is topped up. Deposits already open are not affected, their interest is locked separately.</p></details>
+<details><summary>Can the team withdraw my USDC?</summary><p>No function lets the owner move principal or locked interest. The owner can only fund the reserve, set rates for future deposits and take back reserve that nothing has locked.</p></details>
+<details><summary>What does leaving early cost?</summary><p>The interest. You get 100% of your principal back at any time, and the locked interest returns to the reserve.</p></details>
+<details><summary>What is the token for?</summary><p>USDC from $<span data-brand="ticker">TERM</span> trading fees funds the interest reserve. The token is not needed to deposit.</p></details>
+</div>
+<p data-ca hidden>$<span data-brand="ticker">TERM</span> contract · <span id="caValue"></span></p>
+</div></section>
+<footer data-site></footer>
+<script src="/app.js"></script><script>(()=>{const p=document.getElementById("pre"),n=document.getElementById("pre-n");p.querySelector("[data-logo]").innerHTML=window.BRAND.logo;let v=0;const t=setInterval(()=>{v=Math.min(100,v+7+Math.random()*9);n.textContent=Math.round(v)+"%";p.style.setProperty("--p",v+"%");if(v>=100){clearInterval(t);p.classList.add("out");setTimeout(()=>p.remove(),600)}},70)})()</script></body></html>

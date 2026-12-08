@@ -1,0 +1,9 @@
+node_modules
+.vercel
+.env*
+.secrets
+contracts/out
+contracts/cache
+contracts/broadcast
+contracts/lib
+brand/raw
