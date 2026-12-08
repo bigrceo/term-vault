@@ -4,21 +4,21 @@
 <meta property="og:title" content="The fixed-rate vault on Elysium"><meta property="og:description" content="8% for 7 days, 12% for 30. Your interest is locked in the vault the day you start. Live on Elysium."><meta property="og:image" content="https://term-ely.qubit-web.workers.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://term-ely.qubit-web.workers.dev/og.jpg"><meta property="og:type" content="website"><meta property="og:url" content="https://termhl.xyz/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0A0907">
 <link rel="icon" href="/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=14"><script src="/brand.js?v=14"></script></head><body>
+<link rel="stylesheet" href="/style.css?v=16"><script src="/brand.js?v=16"></script></head><body>
 
 <header data-nav></header>
 <main class="wrap page" style="text-align:left"><h1 style="margin-left:0">How Term works, exactly.</h1>
-<div class="docs"><aside><a href="#overview">Overview</a><a href="#terms">Terms and rates</a><a href="#interest">Interest</a><a href="#early">Early exit</a><a href="#reserve">Reserve</a><a href="#owner">What the owner can do</a><a href="#contracts">Contracts</a><a href="#risks">Risks</a></aside>
+<div class="docs"><aside><a href="#overview">Overview</a><a href="#terms">Terms and rates</a><a href="#interest">Interest</a><a href="#early">Early exit</a><a href="#reserve">Reserve</a><a href="#owner">What the owner can do</a><a href="#contracts">Check it yourself</a><a href="#risks">Risks</a></aside>
 <article>
 <h2 id="overview">Overview</h2><p>Term is a fixed-rate USDC deposit on Elysium (chain 99901). You deposit for 7 or 30 days. Your USDC stays in the vault contract for the whole term: it is not lent out or moved anywhere.</p>
 <h2 id="terms">Terms and rates</h2><table class="num"><tbody><tr><td>7 days</td><td class="r" id="d-apr0">8% APR</td></tr><tr><td>30 days</td><td class="r" id="d-apr1">12% APR</td></tr><tr><td>Cap per term</td><td class="r">250,000 USDC open at once</td></tr></tbody></table><p style="margin-top:14px">Rates can be changed for future deposits only. A deposit keeps the interest it locked.</p>
 <h2 id="interest">Interest</h2><p>Interest = amount × rate × days ÷ 365. It is computed when you deposit and moved from the reserve into a locked balance in the same transaction. Example: 10,000 USDC for 30 days at 12% locks 98.63 USDC.</p>
 <h2 id="early">Early exit</h2><p>You can leave before maturity at any time. You receive 100% of your principal. The locked interest returns to the reserve.</p>
-<h2 id="reserve">Reserve</h2><p>The reserve is funded in USDC from $<span data-brand="ticker">TERM</span> trading fees, and anyone can add to it. If the reserve cannot cover the full interest of a new deposit, that deposit is refused. The token is not needed to deposit.</p>
+<h2 id="reserve">Reserve</h2><p>The reserve is funded in USDC from $<span data-brand="ticker">TERM</span> trading fees once the token trades, and anyone can add to it at any time. If the reserve cannot cover the full interest of a new deposit, that deposit is refused. The token is not needed to deposit.</p>
 <h2 id="owner">What the owner can do</h2><ul><li>Fund the reserve.</li><li>Set rates and caps for future deposits (rates are limited to 50% APR in the contract).</li><li>Take back reserve that no deposit has locked.</li></ul><p>No function lets the owner move a depositor's principal or locked interest.</p>
-<h2 id="contracts">Contracts</h2><p>TermVault: <code id="d-vault">not deployed yet</code><br>USDC: <code>0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65</code><br>Source and tests: <a data-gh style="color:var(--signal)">GitHub</a></p>
+<h2 id="contracts">Check it yourself</h2><p>Every number below is read from the contract on Elysium while you look at this page. Click any address to open it on the explorer, or copy the command and run it yourself.</p><div id="proof-box"></div>
 <h2 id="risks">Risks</h2><ul><li>Contract: the code is public and tested, and it has not been audited.</li><li>Reserve: the rate depends on the reserve being funded; when it is empty, new deposits stop.</li><li>USDC: deposits carry the risk of USDC itself on Elysium.</li></ul>
 </article></div></main>
 <script>document.addEventListener("DOMContentLoaded",()=>{const b=window.BRAND;if(b.vault)document.getElementById("d-vault").textContent=b.vault;document.querySelectorAll("[data-gh]").forEach(a=>a.href=b.github)})</script>
 <footer data-site></footer>
-<script src="/app.js?v=14"></script><script src="/motion.js?v=14"></script></body></html>
+<script src="/app.js?v=16"></script><script src="/proof.js?v=1"></script><script src="/motion.js?v=16"></script></body></html>
