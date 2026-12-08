@@ -4,7 +4,7 @@ window.BRAND={
   ticker:'TERM',
   tagline:'The fixed-rate vault on Elysium. 8% for 7 days, 12% for 30, interest locked up front.',
   accent:'#F2B544',
-  x:'',
+  x:'https://x.com/termhl',
   github:'https://github.com/bigrceo/term-vault',
   vault:'', /* TermVault address, set by scripts/set-vault.sh */
   ca:'',    /* token, set by scripts/set-ca.sh */
