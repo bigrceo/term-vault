@@ -4,7 +4,7 @@
 <meta property="og:title" content="The fixed-rate vault on Elysium"><meta property="og:description" content="8% for 7 days, 12% for 30. Your interest is locked in the vault the day you start. Live on Elysium."><meta property="og:image" content="https://term-ely.qubit-web.workers.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://term-ely.qubit-web.workers.dev/og.jpg"><meta property="og:type" content="website"><meta property="og:url" content="https://termhl.xyz/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0A0907">
 <link rel="icon" href="/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=13"><script src="/brand.js?v=13"></script></head><body>
+<link rel="stylesheet" href="/style.css?v=14"><script src="/brand.js?v=14"></script></head><body>
 <div id="pre" aria-hidden="true"><div class="pre-ring"><span data-logo></span></div><div class="pre-bar"><i></i></div><b id="pre-n">0%</b></div>
 <header data-nav></header>
 <div class="hero flow">
@@ -27,7 +27,7 @@
   <div class="duo reveal"><div class="ph"><img src="/img/glass.jpg" alt="" loading="lazy"></div><div><i>iii.</i><h3>Draw it off</h3><p>At maturity you withdraw principal and interest in one call. Leaving early returns your full principal; the interest goes back to the reserve.</p></div></div>
 </section>
 <section><h2 class="reveal">Move the amount. Read the answer.</h2>
-  <div class="calc reveal num"><div class="top2"><span class="label">You deposit</span><b id="calc-v">10,000 USDC</b></div>
+  <div class="calc reveal num"><div class="top2"><span>You deposit</span><b id="calc-v">10,000 USDC</b></div>
   <input type="range" id="calc" min="100" max="50000" step="100" value="10000" aria-label="Deposit amount">
   <div class="out"><div><span>After 7 days you also receive</span><b id="c0">–</b></div><div><span>After 30 days you also receive</span><b id="c1">–</b></div></div></div>
 </section>
@@ -43,4 +43,4 @@
 <div class="cta reveal"><img src="/img/vines.jpg" alt="" loading="lazy"><h2>Fixed rate. Locked up front.</h2><p>Seven days or thirty. You choose, the vault keeps its word.</p><a class="btn" href="/deposit">Open the vault</a></div>
 </main>
 <footer data-site></footer>
-<script src="/app.js?v=13"></script><script src="/flow.js?v=13"></script><script>(()=>{const p=document.getElementById("pre"),n=document.getElementById("pre-n");p.querySelector("[data-logo]").innerHTML=window.BRAND.logo;let v=0;const t=setInterval(()=>{v=Math.min(100,v+7+Math.random()*9);n.textContent=Math.round(v)+"%";p.style.setProperty("--p",v+"%");if(v>=100){clearInterval(t);p.classList.add("out");setTimeout(()=>p.remove(),600)}},70)})()</script><script>addEventListener("scroll",()=>{for(const i of document.querySelectorAll(".duo .ph img")){const r=i.parentElement.getBoundingClientRect();i.style.transform="translateY("+(-9+Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight))*-9)+"%)"}},{passive:true})</script><script src="/motion.js?v=13"></script></body></html>
+<script src="/app.js?v=14"></script><script src="/flow.js?v=14"></script><script>(()=>{const p=document.getElementById("pre"),n=document.getElementById("pre-n");p.querySelector("[data-logo]").innerHTML=window.BRAND.logo;let v=0;const t=setInterval(()=>{v=Math.min(100,v+7+Math.random()*9);n.textContent=Math.round(v)+"%";p.style.setProperty("--p",v+"%");if(v>=100){clearInterval(t);p.classList.add("out");setTimeout(()=>p.remove(),600)}},70)})()</script><script>addEventListener("scroll",()=>{for(const i of document.querySelectorAll(".duo .ph img")){const r=i.parentElement.getBoundingClientRect();i.style.transform="translateY("+(-9+Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight))*-9)+"%)"}},{passive:true})</script><script src="/motion.js?v=14"></script></body></html>

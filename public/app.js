@@ -24,7 +24,7 @@ $('f-open').textContent='$'+short(P);$('f-paid').textContent='$'+fmt(BigInt(paid
 $('p-bal').textContent=fmt(Bal)+' USDC';$('p-prin').textContent=fmt(P)+' USDC';$('p-int').textContent=fmt(I)+' USDC';$('p-res').textContent=fmt(R)+' USDC';
 $('p-cov').textContent=owed===0n?'Nothing owed yet':(Number(Bal*10000n/owed)/100).toFixed(2)+'%';
 $('p-terms').innerHTML=terms.map(t=>`<tr><td>${t.duration/86400} days</td><td>${t.apr/100}%</td><td>${fmt(t.open,0)} USDC</td><td class="r">${fmt(t.room,0)} USDC</td></tr>`).join('');
-$('p-src').textContent='Source: '+v+' on Elysium, block read just now.';draw();window.__calc&&window.__calc();if(acct)mine()}catch(e){$('p-src').textContent='Could not reach the Elysium RPC. Retrying.';setTimeout(load,4000)}}
+$('p-src').textContent='Source: '+v+' on Elysium, block read just now.';{const E=document.getElementById('r-empty'),L=document.getElementById('r-ledger');if(E&&L){const empty=Bal===0n&&P===0n;E.hidden=!empty;L.hidden=empty;const sb=document.getElementById('r-sub');if(sb)sb.textContent='Read from '+v.slice(0,6)+'…'+v.slice(-4)+' on Elysium every time this page loads.'}}draw();window.__calc&&window.__calc();if(acct)mine()}catch(e){$('p-src').textContent='Could not reach the Elysium RPC. Retrying.';setTimeout(load,4000)}}
 async function mine(){const v=B.vault,w=words(await call(v,'0x7df3a07f'+pad(acct)));const ids=w.slice(2);const sec=$('mine');if(!ids.length){sec.hidden=true;return}
 const ps=await Promise.all(ids.map(async id=>{const p=words(await call(v,'0x99fbab88'+U(id)));return{id,principal:p[1],interest:p[2],maturity:Number(p[4]),term:Number(p[5]),closed:p[6]===1n}}));
 const now=Date.now()/1e3;sec.hidden=false;
