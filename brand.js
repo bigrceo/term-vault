@@ -5,7 +5,7 @@ window.BRAND={
   tagline:'Fixed-rate USDC deposits on Elysium. Interest locked the second you deposit.',
   accent:'#F2B544',
   x:'',
-  github:'',
+  github:'https://github.com/bigrceo/term-vault',
   vault:'', /* TermVault address, set by scripts/set-vault.sh */
   ca:'',    /* token, set by scripts/set-ca.sh */
   usdc:'0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65',
