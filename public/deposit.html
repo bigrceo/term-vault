@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRAND · Deposit</title>
+<meta name="description" content="Open a fixed-rate USDC deposit for 7 or 30 days.">
+<meta property="og:title" content="The fixed-rate vault on Elysium"><meta property="og:description" content="8% for 7 days, 12% for 30. Your interest is locked in the vault the day you start. Live on Elysium."><meta property="og:image" content="/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0A0907">
+<link rel="icon" href="/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=5"><script src="/brand.js?v=5"></script></head><body>
+
+<header data-nav></header>
+<main class="wrap page"><span class="label">Deposit</span><h1>Know what you earn <em style="font-style:normal;color:var(--signal)">before</em> you sign.</h1><p class="lead">Read the four lines, then sign once.</p>
+<div class="stage reveal in" id="deposit" style="margin-top:44px;text-align:left">
+  <div class="panel">
+    <div class="ph"><span class="label">01 / New deposit</span><span class="label" id="net">Elysium 99901</span></div>
+    <div class="pb">
+      <div class="terms num" role="group" aria-label="Term">
+        <button type="button" data-term="0" aria-pressed="false"><span>7 days</span><b id="t-apr0">–</b></button>
+        <button type="button" data-term="1" aria-pressed="true"><span>30 days</span><b id="t-apr1">–</b></button>
+      </div>
+      <label class="field"><input id="amt" class="num" inputmode="decimal" placeholder="0" value="1000" aria-label="Amount in USDC"><small id="bal">USDC</small></label>
+      <ul class="rows num">
+        <li><span>You deposit</span><b id="q-dep">–</b></li>
+        <li><span>Interest locked now</span><b id="q-int">–</b></li>
+        <li><span>Unlocks</span><b id="q-date">–</b></li>
+        <li class="tot"><span>You withdraw</span><b id="q-tot">–</b></li>
+      </ul>
+      <div class="bar" aria-hidden="true"><i id="q-bar"></i></div>
+      <p class="msg" id="q-room"></p>
+      <button class="btn" id="go" style="width:100%;margin-top:6px">Connect wallet</button>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </div>
+
+  <div class="side"><img class="film" src="/img/table.jpg" alt="">
+    <div class="facts num"><div><span>7 days</span><b id="f-apr0"><i class="skel"></i></b></div><div><span>30 days</span><b id="f-apr1"><i class="skel"></i></b></div><div><span>Deposits open</span><b id="f-open"><i class="skel"></i></b></div><div><span>Interest paid</span><b id="f-paid"><i class="skel"></i></b></div></div>
+  </div>
+</div></main>
+<section id="mine" hidden><div class="wrap"><span class="label">02 / Your deposits</span><h2>Your deposits</h2>
+<table class="num" style="margin-top:24px"><thead><tr><th>Term</th><th>Deposit</th><th>Interest</th><th>Unlocks</th><th class="r"></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+
+<footer data-site></footer>
+<script src="/app.js?v=5"></script></body></html>
