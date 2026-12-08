@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRAND · Reserve</title>
+<meta name="description" content="Live reserve, locked interest and coverage of the Term vault.">
+<meta property="og:title" content="The fixed-rate vault on Elysium"><meta property="og:description" content="8% for 7 days, 12% for 30. Your interest is locked in the vault the day you start. Live on Elysium."><meta property="og:image" content="/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0A0907">
+<link rel="icon" href="/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=5"><script src="/brand.js?v=5"></script></head><body>
+
+<header data-nav></header>
+<div class="hero flow short"><div class="hero-in"><span class="label kick">Reserve</span><h1>Every dollar owed is <em>already in the vault.</em></h1><p class="sub">These numbers are read from the contract each time this page loads.</p></div></div>
+<main class="wrap"><section id="proof" style="padding-top:30px">
+<div class="ledger reveal">
+<dl class="kv num">
+<div><dt>USDC held by the vault</dt><dd id="p-bal"><i class="skel"></i></dd></div>
+<div><dt>Deposits owed back</dt><dd id="p-prin"><i class="skel"></i></dd></div>
+<div><dt>Interest locked for depositors</dt><dd id="p-int"><i class="skel"></i></dd></div>
+<div><dt>Free reserve for new deposits</dt><dd id="p-res"><i class="skel"></i></dd></div>
+<div><dt>Coverage</dt><dd id="p-cov"><i class="skel"></i></dd></div>
+</dl>
+<div><p class="lead" style="margin-bottom:18px">Where the interest comes from: the reserve is funded with USDC from $<span data-brand="ticker">TERM</span> trading fees. Anyone can add to it. The owner can take back only the part no deposit has locked.</p>
+<table class="num"><thead><tr><th>Term</th><th>Rate</th><th>Open</th><th class="r">Room left</th></tr></thead><tbody id="p-terms"><tr><td colspan="4"><i class="skel" style="width:60%"></i></td></tr></tbody></table>
+<p class="msg" id="p-src"></p></div>
+</div></div></section>
+<section><div class="duo reveal" style="margin-top:0"><div class="ph"><img src="/img/hands.jpg" alt="" loading="lazy"></div><div><i>Where the interest comes from</i><h3>A reserve, filled first.</h3><p>USDC from $<span data-brand="ticker">TERM</span> trading fees is sent to the vault's reserve. A deposit can only open if its whole interest is already there. Anyone can add to the reserve; the owner can take back only what no deposit has locked.</p></div></div></section></main>
+<footer data-site></footer>
+<script src="/app.js?v=5"></script></body></html>

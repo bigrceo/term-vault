@@ -1,4 +1,4 @@
-(()=>{const B=window.BRAND,$=id=>document.getElementById(id);
+(()=>{const B=window.BRAND,NIL=document.createElement('div'),$=id=>document.getElementById(id)||NIL;
 const pad=h=>h.replace(/^0x/,'').padStart(64,'0'),U=n=>pad(BigInt(n).toString(16));
 const fmt=(v,d=2)=>(Number(v)/1e6).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const short=v=>{const n=Number(v)/1e6;return n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':n.toFixed(0)};
@@ -7,7 +7,7 @@ const call=(to,data)=>rpc('eth_call',[{to,data},'latest']);
 const words=h=>{h=h.slice(2);const o=[];for(let i=0;i<h.length;i+=64)o.push(BigInt('0x'+h.slice(i,i+64)));return o};
 let terms=[{duration:604800,apr:800,cap:0n,open:0n,room:null},{duration:2592000,apr:1200,cap:0n,open:0n,room:null}],sel=1,acct=null,live=false;
 const quote=(t,a)=>a*BigInt(t.apr)*BigInt(t.duration)/(10000n*31536000n);
-const amount=()=>{const v=parseFloat(($('amt').value||'0').replace(/,/g,''));return isFinite(v)&&v>0?BigInt(Math.round(v*1e6)):0n};
+const amount=()=>{const v=parseFloat(($('amt').value||'1000').replace(/,/g,''));return isFinite(v)&&v>0?BigInt(Math.round(v*1e6)):0n};
 function draw(){const t=terms[sel],a=amount(),i=quote(t,a);
 document.querySelectorAll('[data-term]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.term==sel));
 for(const k of[0,1]){const s=(terms[k].apr/100).toFixed(terms[k].apr%100?2:0)+'%';$('t-apr'+k).textContent=s;if(live)$('f-apr'+k).textContent=s+' APR'}
@@ -24,7 +24,7 @@ $('f-open').textContent='$'+short(P);$('f-paid').textContent='$'+fmt(BigInt(paid
 $('p-bal').textContent=fmt(Bal)+' USDC';$('p-prin').textContent=fmt(P)+' USDC';$('p-int').textContent=fmt(I)+' USDC';$('p-res').textContent=fmt(R)+' USDC';
 $('p-cov').textContent=owed===0n?'–':(Number(Bal*10000n/owed)/100).toFixed(2)+'%';
 $('p-terms').innerHTML=terms.map(t=>`<tr><td>${t.duration/86400} days</td><td>${t.apr/100}%</td><td>${fmt(t.open,0)} USDC</td><td class="r">${fmt(t.room,0)} USDC</td></tr>`).join('');
-$('p-src').textContent='Source: '+v+' on Elysium, block read just now.';draw();if(acct)mine()}catch(e){$('p-src').textContent='Could not reach the Elysium RPC. Retrying.';setTimeout(load,4000)}}
+$('p-src').textContent='Source: '+v+' on Elysium, block read just now.';draw();window.__calc&&window.__calc();if(acct)mine()}catch(e){$('p-src').textContent='Could not reach the Elysium RPC. Retrying.';setTimeout(load,4000)}}
 async function mine(){const v=B.vault,w=words(await call(v,'0x7df3a07f'+pad(acct)));const ids=w.slice(2);const sec=$('mine');if(!ids.length){sec.hidden=true;return}
 const ps=await Promise.all(ids.map(async id=>{const p=words(await call(v,'0x99fbab88'+U(id)));return{id,principal:p[1],interest:p[2],maturity:Number(p[4]),term:Number(p[5]),closed:p[6]===1n}}));
 const now=Date.now()/1e3;sec.hidden=false;
@@ -44,5 +44,5 @@ if(!await wait(h))throw new Error('Deposit reverted');say('Deposit open. Interes
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-term]');if(t){sel=+t.dataset.term;draw();return}
 const w=e.target.closest('[data-w],[data-x]');if(w){try{w.disabled=true;const h=await send({to:B.vault,data:(w.dataset.w?'0x2e1a7d4d'+U(w.dataset.w):'0x3c6a4e61'+U(w.dataset.x))});await wait(h);load()}catch(_){w.disabled=false}}});
 $('amt').addEventListener('input',draw);$('go').addEventListener('click',()=>acct?deposit():connect());
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+(()=>{const sel='.reveal',show=()=>{for(const e of document.querySelectorAll(sel+':not(.in)')){const r=e.getBoundingClientRect();if(r.top<innerHeight*.94&&r.bottom>0)e.classList.add('in')}};addEventListener('scroll',show,{passive:true});addEventListener('resize',show);addEventListener('load',show);let n=0;const t=setInterval(()=>{show();if(++n>20)clearInterval(t)},150);show()})();const cal=document.getElementById('calc');if(cal){const u=()=>{const v=+cal.value;for(const k of[0,1]){const t=terms[k],i=v*t.apr/10000*t.duration/31536000;const e=document.getElementById('c'+k);if(e)e.textContent='+'+i.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' USDC'}document.getElementById('calc-v').textContent=v.toLocaleString('en-US')+' USDC';cal.style.setProperty('--f',(v/50000*100)+'%')};cal.addEventListener('input',u);u();window.__calc=u}
 draw();load();setInterval(()=>B.vault&&load(),30000)})();
