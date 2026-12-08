@@ -6,7 +6,7 @@ window.BRAND={
   accent:'#F2B544',
   x:'https://x.com/termhl',
   github:'https://github.com/bigrceo/term-vault',
-  vault:'', /* TermVault address, set by scripts/set-vault.sh */
+  vault:'0xa8CB27fC7cb27c571c3419cc045E42e9FaE556f5', /* TermVault address, set by scripts/set-vault.sh */
   ca:'',    /* token, set by scripts/set-ca.sh */
   usdc:'0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65',
   rpc:'https://rpc.elysium.kinetiq.xyz',
