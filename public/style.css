@@ -209,3 +209,5 @@ table.pf td{vertical-align:top}table.pf code{font:inherit;color:var(--ink)}table
 .pf-copy{background:none;border:1px solid var(--line);color:var(--muted);font:inherit;font-size:12px;padding:6px 10px;cursor:pointer}.pf-copy:hover{color:var(--signal);border-color:var(--signal)}
 @media(max-width:800px){.pf-meta{grid-template-columns:1fr 1fr}table.pf th:last-child,table.pf td:last-child{display:none}}
 [hidden]{display:none!important}
+#flow{-webkit-mask-image:radial-gradient(ellipse 60% 75% at 72% 50%,#000 45%,transparent 100%),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 60% 75% at 72% 50%,#000 45%,transparent 100%);}
+@media(max-width:900px){#flow{-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,#000 40%,transparent 100%)}}
