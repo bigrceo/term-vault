@@ -22,7 +22,7 @@ try{const v=B.vault,[t0,t1,res,lp,li,paid,bal,c0,c1]=await Promise.all([call(v,'
 const R=BigInt(res),P=BigInt(lp),I=BigInt(li),Bal=BigInt(bal),owed=P+I+R;live=true;
 $('f-open').textContent='$'+short(P);$('f-paid').textContent='$'+fmt(BigInt(paid));
 $('p-bal').textContent=fmt(Bal)+' USDC';$('p-prin').textContent=fmt(P)+' USDC';$('p-int').textContent=fmt(I)+' USDC';$('p-res').textContent=fmt(R)+' USDC';
-$('p-cov').textContent=owed===0n?'–':(Number(Bal*10000n/owed)/100).toFixed(2)+'%';
+$('p-cov').textContent=owed===0n?'Nothing owed yet':(Number(Bal*10000n/owed)/100).toFixed(2)+'%';
 $('p-terms').innerHTML=terms.map(t=>`<tr><td>${t.duration/86400} days</td><td>${t.apr/100}%</td><td>${fmt(t.open,0)} USDC</td><td class="r">${fmt(t.room,0)} USDC</td></tr>`).join('');
 $('p-src').textContent='Source: '+v+' on Elysium, block read just now.';draw();window.__calc&&window.__calc();if(acct)mine()}catch(e){$('p-src').textContent='Could not reach the Elysium RPC. Retrying.';setTimeout(load,4000)}}
 async function mine(){const v=B.vault,w=words(await call(v,'0x7df3a07f'+pad(acct)));const ids=w.slice(2);const sec=$('mine');if(!ids.length){sec.hidden=true;return}
