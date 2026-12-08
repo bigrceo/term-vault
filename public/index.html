@@ -4,13 +4,12 @@
 <meta property="og:title" content="The fixed-rate vault on Elysium"><meta property="og:description" content="8% for 7 days, 12% for 30. Your interest is locked in the vault the day you start. Live on Elysium."><meta property="og:image" content="/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0A0907">
 <link rel="icon" href="/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=9"><script src="/brand.js?v=9"></script></head><body>
+<link rel="stylesheet" href="/style.css?v=11"><script src="/brand.js?v=11"></script></head><body>
 <div id="pre" aria-hidden="true"><div class="pre-ring"><span data-logo></span></div><div class="pre-bar"><i></i></div><b id="pre-n">0%</b></div>
 <header data-nav></header>
 <div class="hero flow">
   <canvas id="flow" aria-hidden="true"></canvas>
   <div class="hero-in">
-    <span class="label kick">Set the date. The rest is already inside.</span>
     <h1>The fixed-rate vault. <em>Interest locked up front.</em></h1>
     <p class="sub">8% for 7 days, 12% for 30, on Elysium. Your whole interest is locked in the vault next to your deposit, live on chain from the first block.</p>
     <div class="ctas"><a class="btn" href="/deposit">Open the vault</a><a class="btn ghost" href="/reserve">See the reserve live</a></div>
@@ -18,24 +17,21 @@
 </div>
 <main class="wrap">
 <div class="band num reveal">
-  <div><span>7 days</span><b id="f-apr0"><i class="skel"></i></b></div>
-  <div><span>30 days</span><b id="f-apr1"><i class="skel"></i></b></div>
-  <div><span>Deposits open</span><b id="f-open"><i class="skel"></i></b></div>
-  <div><span>Interest paid</span><b id="f-paid"><i class="skel"></i></b></div>
+  <div><span>7 days</span><b id="f-apr0">8% APR</b></div><div><span>30 days</span><b id="f-apr1">12% APR</b></div><div><span>Early exit</span><b>100% back</b></div><div><span>Cap per term</span><b>250K USDC</b></div>
 </div>
-<section><span class="label reveal">The idea</span>
+<section>
 <p class="state reveal">A good cellar never promises a vintage. It shows you the barrel. <span>Term shows you the interest: it sits in the contract, next to your deposit, from the first second.</span></p></section>
-<section><span class="label reveal">How it works</span><h2 class="reveal">One vault. Three steps.</h2>
+<section><h2 class="reveal">One vault. Three steps.</h2>
   <div class="duo reveal"><div class="ph"><img src="/img/chalk.jpg" alt="" loading="lazy"></div><div><i>i.</i><h3>Mark the date</h3><p>Pick 7 or 30 days. The rate on screen is the rate you get, and it cannot change once you deposit.</p></div></div>
   <div class="duo reveal"><div class="ph"><img src="/img/key.jpg" alt="" loading="lazy"></div><div><i>ii.</i><h3>Lock it in</h3><p>The vault moves your whole interest out of its reserve and locks it beside your deposit, in the same transaction. If the reserve is short, the deposit is refused.</p></div></div>
   <div class="duo reveal"><div class="ph"><img src="/img/glass.jpg" alt="" loading="lazy"></div><div><i>iii.</i><h3>Draw it off</h3><p>At maturity you withdraw principal and interest in one call. Leaving early returns your full principal; the interest goes back to the reserve.</p></div></div>
 </section>
-<section><span class="label reveal">Know before you sign</span><h2 class="reveal">Move the amount. Read the answer.</h2>
+<section><h2 class="reveal">Move the amount. Read the answer.</h2>
   <div class="calc reveal num"><div class="top2"><span class="label">You deposit</span><b id="calc-v">10,000 USDC</b></div>
   <input type="range" id="calc" min="100" max="50000" step="100" value="10000" aria-label="Deposit amount">
   <div class="out"><div><span>After 7 days you also receive</span><b id="c0">–</b></div><div><span>After 30 days you also receive</span><b id="c1">–</b></div></div></div>
 </section>
-<section id="faq"><span class="label reveal">Questions</span><h2 class="reveal">Straight answers.</h2>
+<section id="faq"><h2 class="reveal">Straight answers.</h2>
 <div class="faq">
 <details><summary>Can the rate change after I deposit?</summary><p>No. Your interest is computed and locked when you deposit. Rate changes only apply to deposits made after them.</p></details>
 <details><summary>What if the reserve runs out?</summary><p>New deposits are refused until it is topped up. Deposits already open are not affected, their interest is locked separately.</p></details>
@@ -47,4 +43,4 @@
 <div class="cta reveal"><img src="/img/vines.jpg" alt="" loading="lazy"><h2>Fixed rate. Locked up front.</h2><p>Seven days or thirty. You choose, the vault keeps its word.</p><a class="btn" href="/deposit">Open the vault</a></div>
 </main>
 <footer data-site></footer>
-<script src="/app.js?v=9"></script><script src="/flow.js?v=9"></script><script>(()=>{const p=document.getElementById("pre"),n=document.getElementById("pre-n");p.querySelector("[data-logo]").innerHTML=window.BRAND.logo;let v=0;const t=setInterval(()=>{v=Math.min(100,v+7+Math.random()*9);n.textContent=Math.round(v)+"%";p.style.setProperty("--p",v+"%");if(v>=100){clearInterval(t);p.classList.add("out");setTimeout(()=>p.remove(),600)}},70)})()</script><script>addEventListener("scroll",()=>{for(const i of document.querySelectorAll(".duo .ph img")){const r=i.parentElement.getBoundingClientRect();i.style.transform="translateY("+(-9+Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight))*-9)+"%)"}},{passive:true})</script><script src="/motion.js?v=9"></script></body></html>
+<script src="/app.js?v=11"></script><script src="/flow.js?v=11"></script><script>(()=>{const p=document.getElementById("pre"),n=document.getElementById("pre-n");p.querySelector("[data-logo]").innerHTML=window.BRAND.logo;let v=0;const t=setInterval(()=>{v=Math.min(100,v+7+Math.random()*9);n.textContent=Math.round(v)+"%";p.style.setProperty("--p",v+"%");if(v>=100){clearInterval(t);p.classList.add("out");setTimeout(()=>p.remove(),600)}},70)})()</script><script>addEventListener("scroll",()=>{for(const i of document.querySelectorAll(".duo .ph img")){const r=i.parentElement.getBoundingClientRect();i.style.transform="translateY("+(-9+Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight))*-9)+"%)"}},{passive:true})</script><script src="/motion.js?v=11"></script></body></html>
