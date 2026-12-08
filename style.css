@@ -194,3 +194,7 @@ body::before,body::after{display:none!important}
 .cta{isolation:isolate}.cta img{z-index:-1}.cta h2,.cta p,.cta .btn{position:relative}
 .hero.flow h1{margin-top:0}.page h1{margin-top:0}
 .band span,.facts div span{letter-spacing:0;text-transform:none;font-size:14px;color:var(--muted)}
+
+.calc .top2 span{color:var(--muted);font-size:15px}
+#r-empty{margin:10px 0 40px}.hero.flow.short #flow{opacity:.8}
+.duo i:empty{display:none}

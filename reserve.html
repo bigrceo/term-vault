@@ -4,12 +4,13 @@
 <meta property="og:title" content="The fixed-rate vault on Elysium"><meta property="og:description" content="8% for 7 days, 12% for 30. Your interest is locked in the vault the day you start. Live on Elysium."><meta property="og:image" content="https://term-ely.qubit-web.workers.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://term-ely.qubit-web.workers.dev/og.jpg"><meta property="og:type" content="website"><meta property="og:url" content="https://termhl.xyz/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0A0907">
 <link rel="icon" href="/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=13"><script src="/brand.js?v=13"></script></head><body>
+<link rel="stylesheet" href="/style.css?v=14"><script src="/brand.js?v=14"></script></head><body>
 
 <header data-nav></header>
-<div class="hero flow short"><div class="hero-in"><h1>Every dollar owed is <em>already in the vault.</em></h1><p class="sub">These numbers are read from the contract each time this page loads.</p></div></div>
+<div class="hero flow short"><canvas id="flow" aria-hidden="true"></canvas><div class="hero-in"><h1>Every dollar owed is <em>already in the vault.</em></h1><p class="sub" id="r-sub">Read from the vault contract every time this page loads.</p></div></div>
 <main class="wrap"><section id="proof" style="padding-top:30px">
-<div class="ledger reveal">
+<p class="state reveal" id="r-empty" hidden>The vault is live and holds nothing yet. <span>The first trading fees fill the reserve, and the first deposit shows up here the block it lands.</span></p>
+<div class="ledger reveal" id="r-ledger">
 <dl class="kv num">
 <div><dt>USDC held by the vault</dt><dd id="p-bal">0.00 USDC</dd></div>
 <div><dt>Deposits owed back</dt><dd id="p-prin">0.00 USDC</dd></div>
@@ -21,9 +22,9 @@
 <table class="num"><thead><tr><th>Term</th><th>Rate</th><th>Open</th><th class="r">Room left</th></tr></thead><tbody id="p-terms"><tr><td colspan="4">Reading the vault…</td></tr></tbody></table>
 <p class="msg" id="p-src"></p></div>
 </div></div></section>
-<section><div class="duo reveal" style="margin-top:0"><div class="ph"><img src="/img/hands.jpg" alt="" loading="lazy"></div><div><i>Where the interest comes from</i><h3>A reserve, filled first.</h3><p>USDC from $<span data-brand="ticker">TERM</span> trading fees is sent to the vault's reserve. A deposit can only open if its whole interest is already there. Anyone can add to the reserve; the owner can take back only what no deposit has locked.</p></div></div></section><section><h2 class="reveal">Anyone can fund the interest.</h2>
+<section><div class="duo reveal" style="margin-top:0"><div class="ph"><img src="/img/hands.jpg" alt="" loading="lazy"></div><div><h3>A reserve, filled first.</h3><p>USDC from $<span data-brand="ticker">TERM</span> trading fees is sent to the vault's reserve. A deposit can only open if its whole interest is already there. Anyone can add to the reserve; the owner can take back only what no deposit has locked.</p></div></div></section><section><h2 class="reveal">Anyone can fund the interest.</h2>
 <p class="lead reveal">USDC sent here goes to the reserve and can only be used to pay interest on deposits. 1,000 USDC covers about 101,000 USDC of 30-day deposits.</p>
 <div class="reveal" style="max-width:520px;margin-top:28px"><label class="field"><input id="fund" class="num" inputmode="decimal" placeholder="0" aria-label="USDC to add to the reserve"><small>USDC</small></label>
 <button class="btn" id="fund-go" style="margin-top:12px">Fund the reserve</button><p class="msg" id="fund-msg" role="status"></p></div></section></main>
 <footer data-site></footer>
-<script src="/app.js?v=13"></script><script src="/motion.js?v=13"></script></body></html>
+<script src="/app.js?v=14"></script><script src="/flow.js?v=14"></script><script src="/motion.js?v=14"></script></body></html>
